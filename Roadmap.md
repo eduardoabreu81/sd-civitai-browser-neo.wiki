@@ -1,0 +1,45 @@
+# Roadmap
+
+Shipped milestones and what is planned next. Details of each shipped item are in the [Changelog](Changelog).
+
+### v0.7.0 — Forge Neo Compatibility *(complete)* ✅
+
+### v0.7.1 — Wildcard Download Improvements *(complete)* ✅
+
+### v0.7.2 — Bug Fixes *(complete)* ✅
+
+### v0.7.3 — Per-group Trigger Word Rows *(complete)* ✅
+
+### v0.7.4 — Wan I2V/T2V Differentiation *(complete)* ✅
+
+### v0.8.0 — Trigger Word Consolidation *(complete)* ✅
+
+### v0.8.1 — Trigger Word Bugfixes & Resilience *(complete)* ✅
+
+### v0.8.2 — Checkpoint SHA256 Cache Sync *(complete)* ✅
+
+### v0.8.3 — Safer Delete Flow for Installed/Outdated Models *(complete)* ✅
+
+### v0.9.0 — CivitAI Domain Support, Update Mode Isolation & Download Resilience *(complete)* ✅
+
+### v1.0.0 — First Stable Release *(complete)* ✅
+- Multi-Source Browser: direct adapters for CivitAI, CivArchive, ModelScope, and Arc en Ciel, plus paste-a-URL support for Hugging Face
+- **Deleted from CivitAI** filter for CivArchive
+- External-source provenance in cards and detail panels
+- Local Models rebuilt: self-contained, paginated, with Update Models merged in
+- LoraDex and LoRA category management
+- Native Extra Networks card badges and the opt-in CivitAI-style card theme
+- Paid vs. Early Access separation with independent hide filters
+- Metadata verification and CivArchive recovery for delisted models
+- Explicit GGUF support across download, organization, local review, and metadata flows
+- Passive account badge on the Dashboard
+
+### v1.1.0 — Curation Depth *(planned)*
+- **Cross-source SHA256 double-check** against CivitAI metadata when external sources provide or allow resolving a file hash
+- **Not found on CivitAI** filter, as a state distinct from "Deleted from CivitAI"
+- **Hugging Face curated catalog** for safer discovery of Forge-compatible repositories (until then, HF stays URL-only)
+- **Organization by Tag — Phase 1**: save CivitAI tags to the `.json` sidecar; editable user-tags field in the model panel
+- **Organization by Tag — Phase 2**: pick "anchor" tags in the Organization tab → models with that tag sort into `<type>/<tag>/` subfolders, independent of base-model organization
+- Saved search presets
+- Favorites in creator/user search
+- Additional direct adapters (TensorArt, SeaArt, PixAI, Shakker, Tungsten, Civision, TensorHub, Yodayo, Moescape)

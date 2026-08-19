@@ -1,0 +1,38 @@
+# Metadata Maintenance & Recovery
+
+Sidecar metadata drifts: models get delisted from CivitAI, a by-hash lookup writes the wrong record, or a file is renamed until nothing matches it any more. The **Organization** tab has two tools for that.
+
+## Verify local metadata
+
+**🔍 Verify local metadata** checks every scanned model and reports two kinds of problem:
+
+- **Removed from CivitAI** — the `modelId` cached in the `.json` sidecar no longer resolves on CivitAI
+- **Mismatched metadata** — the `.api_info.json` next to the file describes a different model
+
+Transient API failures are not counted as delisting. A single model that returns a network error or an unexpected status is left *unresolved* rather than marked as removed, and if the API is globally unreachable the scan bails out with an explicit error instead of flagging your entire library as delisted — the difference between "CivitAI is down" and "your library was deleted" matters here.
+
+### Why `.api_info.json` drifts
+
+The most common cause is a by-hash lookup: when a model was identified by SHA256 rather than by id, the resulting record could be written next to the *wrong* file, leaving one model claiming another's identity. That write path was fixed in v1.0.0, but sidecars already corrupted by it stay corrupted until you verify and re-resolve them — which is what this tool is for.
+
+## Resolve via CivArchive
+
+When the verification finds problems, **🗄️ Resolve via CivArchive** appears. It queries CivArchive — a mirror that keeps records of models removed from CivitAI — and restores real metadata for the affected files, so delisted models keep working names, versions, and previews instead of decaying into unidentifiable files.
+
+## Mark for review
+
+The model detail panel and the model overlay have a **Mark for review** button for anything you want to revisit — a suspect duplicate, a file you may want to delete, a model whose metadata looks wrong. The status is stored in `config_states/local_review_status.json`, keyed by uppercase SHA256, so it survives renames and re-organization.
+
+Each entry carries a status, a list of reasons, an optional manual note, and timestamps:
+
+| Status | Meaning |
+|---|---|
+| `needs_review` | Default — flagged, no decision yet |
+| `manual_delete_candidate` | You marked it as something to remove |
+| `manual_keep` | Reviewed and deliberately kept |
+
+The file is plain JSON with a `schemaVersion`, so it is safe to read, back up, or edit by hand.
+
+---
+
+Related: [Browser Sources](Feature-Browser-Sources) · [Auto-Organization](Feature-Auto-Organization) · [Local Models](Feature-Local-Models)

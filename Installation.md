@@ -1,0 +1,39 @@
+# Installation
+
+## Install
+
+1. Open Forge Neo WebUI
+2. Go to **Extensions** → **Install from URL**
+3. Paste: `https://github.com/eduardoabreu81/sd-civitai-browser-neo`
+4. Click **Install** and reload the WebUI
+
+## Requirements
+
+- [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) (Gradio 4.40.0)
+- Python 3.10+
+
+> [!Warning]
+> **Not running Forge Neo?** Use the [anxety-solo fork](https://github.com/anxety-solo/sd-civitai-browser-plus) instead. This extension targets Gradio 4 exclusively and will not work correctly on Automatic1111 or Forge Classic.
+
+## First run
+
+The extension appears as a **CivitAI Browser Neo** tab with five sub-tabs: **Browser**, **Download Queue**, **Local Models**, **Organization**, and **Dashboard**.
+
+Two things are worth setting up before you start:
+
+1. **API key** — **Settings → CivitAI Browser Neo → Personal CivitAI API key**. Required to download early-access, paid, and private models, and to show the account badge on the Dashboard. Create one in your CivitAI account settings. Requires a UI reload.
+2. **Domain** — **SFW only (use civitai.com)** is off by default, which routes API calls through `civitai.red` (the full catalog). Turn it on to restrict everything to `civitai.com`. See [Settings Reference](Settings-Reference).
+
+Nothing else is required. Auto-organization, LoRA category sorting, and the native card theme are all opt-in — see [Auto-Organization](Feature-Auto-Organization) and [Native Extra Networks Cards](Feature-Native-Cards).
+
+## Optional: Aria2
+
+Downloads use Aria2 by default for multi-connection speed. If your environment blocks it, turn off **Download models using Aria2** in **Settings → CivitAI Browser Neo — Downloads** and the extension falls back to a plain HTTP download. Aria2 must also be off when downloading through a proxy.
+
+## Updating
+
+Extensions → Check for updates, or `git pull` inside `extensions/sd-civitai-browser-neo`. Your settings, favorites, and creator lists live outside the extension folder and survive updates.
+
+---
+
+Next: [Browser Sources](Feature-Browser-Sources) · [Settings Reference](Settings-Reference)

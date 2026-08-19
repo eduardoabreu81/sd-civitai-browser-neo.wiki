@@ -1,0 +1,214 @@
+# Changelog
+
+Full release history. The README carries only the current release; everything older lives here.
+
+See also: [Roadmap](Roadmap)
+
+### v1.0.0 — First Stable Release
+
+**Multi-Source Browser**
+- Added a browser source adapter foundation (`scripts/browser_sources/`) with a Browser Source selector in the Browser tab.
+- Added CivArchive, Hugging Face, Arc en Ciel, and ModelScope adapters.
+- Added **URL search mode** (`browser_sources/url_parser.py`): detects the provider from a pasted link and populates the model panel. Hugging Face direct file links resolve the exact file, including subfolders, and fetch the real size from the resolve URL.
+- Hugging Face is registered but hidden from the source dropdown — search results were too noisy, so discovery moved to URL-paste mode. Checkpoint search filtering prefers real model artifacts, separates LoRA from checkpoint results, and applies video pipeline filters for families such as Wan.
+- Added the CivArchive-only **Deleted from CivitAI** filter, based on CivArchive's `is_deleted`/`deleted_at` data.
+- Added external-source provenance: source badge, source URL, mirror/status notes, and download provenance in cards and detail panels.
+- External-source file and image metadata is normalized to the legacy Browser shape so detail panels, downloads, sidecars, and preview saving stay compatible.
+
+**Local Models**
+- Rebuilt Local Models as a self-contained tab: own grid, state, base-model filter, progress bar, and Clear buttons, fully isolated from the Browser tab.
+- Merged the Update Models tab into Local Models; bulk maintenance actions moved to the Organization tab.
+- Added pagination (Per page 25/50/100 + Prev/Next + page slider) with server-side slicing of the cached list.
+- Hybrid fetch: batched `/models` requests with per-id fallback when one model poisons a batch, chunked fetch and version-endpoint recovery for huge models, and automatic `civitai.com` → `civitai.red` fallback. Unresolvable models render as local-only cards instead of disappearing.
+- Detail panel: trained tags with **Add to prompt**, **Download selected version**, a **File dropdown** for versions with multiple files (filename and SHA256 follow the selection), and a refresh when the version changes.
+- Update flow: user-selectable versions, hybrid family/baseModel resolution, "only updates" as a pure client-side view filter, "Update to latest" without a prior scan, and a retention policy of keep / move to trash / replace (via `send2trash`).
+- "Update to latest" keeps the installed baseModel family instead of jumping across families.
+- Installed detection now also matches the cached `modelVersionId`, so renamed or hash-less files keep their green border; card buttons resolve the exact file by stem rather than prefix.
+- Per-tab download progress bars and per-queue-item download origin, so a Local update no longer drives the Browser progress bar.
+
+**LoRA categorization & LoraDex**
+- Added the **LoraDex** sub-tab: paginated LoRA list with mini-thumbnails and zoom, per-item and batch Apply/Reset, filename column, and persistence to the `.json` sidecar as `loraCategory`.
+- Added `categorize_lora_by_tags()` — auto-suggests a category from tags plus description, with filename and model name as extra hints. Categories are Character, Style, Clothing, Concept, Pose, Background, Utility, and Slider.
+- Manual `loraCategory` always wins over auto-detection.
+- Added a LoRA category badge below the model-type badge on cards.
+- Modular organization: by base model, by LoRA category, or both (`civitai_neo_lora_category_sort`).
+- `modelTags` falls back to the `.json` sidecar for LoraDex, organization, and update flows.
+
+**Native Extra Networks cards**
+- Added `build_native_card_badge_map()` — a local-sidecar-only pass (no API calls, no folder walk) that feeds base model, LoRA category, trigger words, and the real CivitAI name to WebUI's native Checkpoint and LoRA cards.
+- Added the opt-in setting **CivitAI-style card theme (native Extra Networks cards)** (`civitai_native_card_theme`): type/base badges on top, name and action buttons on the bottom, hover-reveal actions.
+- A `MutationObserver` re-applies badges to cards rendered after the initial load (tab switch, scroll).
+
+**Paid vs. Early Access**
+- Added `get_access_kind()` in `scripts/civitai_api.py` as the single classifier: a populated `paidAccess` object is itself the gate signal; `permanent` is evaluated before `endsAt`.
+- Separate badges (aqua **Early Access** vs gold **Paid**), version-dropdown suffixes, detail-panel labels, and download messages.
+- Split the old single setting into **Hide early access models** and **Hide paid models**.
+- The download pre-flight guard blocks gated requests up front instead of letting CivitAI's silent redirect to the purchase page reach Aria2 as an `Unrecognized URI` error.
+- `availability` is no longer used as a signal — the version endpoint returns it as `null` and the list endpoint returns `"Public"` for both gated kinds. Legacy `availability: 'EarlyAccess'` and `earlyAccessEndsAt` are still honored for older or mirrored payloads.
+
+**Organization & metadata**
+- Added **Verify local metadata** — detects `.api_info.json` corruption and modelIds that no longer resolve on CivitAI, with a guard that bails out with an explicit error when a global API failure would otherwise flag the entire library as delisted.
+- Added **Resolve via CivArchive** — recovers real metadata for orphaned or corrupted local models from CivArchive.
+- Fixed by-hash metadata lookups corrupting `.api_info.json` for unrelated files.
+- Added a local review marker (`scripts/civitai_local_review.py`): **Mark for review** in the model detail panel and overlay, persisted to `config_states/local_review_status.json` keyed by SHA256.
+- `.json` sidecars now persist the raw `baseModel` value alongside the legacy `sd version` field.
+- Auto-organize recalculates defensively: a download about to land in a content-type root folder is redirected to the correct subfolder after fetching the model's `baseModel`.
+- Custom organization categories can be defined in Settings with a JSON pattern list.
+
+**Base models & formats**
+- Added `.gguf` to model file detection, local scan, installed-file detection, organization, and sidecar resolution.
+- Added Krea 2, LTXV, Ernie, Anima, Chroma, and Z-Image / Z-Image Turbo, with matching badges; the base-model list is restricted to what Forge Neo supports and kept sorted alphabetically.
+- Hardened the version filter against a `None` `baseModel`.
+
+**Download & preview**
+- Preview images can be saved as JPEG (`preview_format`, `preview_jpeg_quality`); old `.preview.png`/`.png` duplicates are removed when switching format.
+- Aria2 retries with backoff on HTTP 429.
+- Fixed a false "Unable to load preview images" error on freshly-published versions: the extension retries through a second endpoint and, as a last resort, reuses the images already fetched for the model page — preserving per-image generation data instead of falling back to bare thumbnails.
+- Fixed "Replace installed" regenerating the `.html`/`.json` sidecar with the *previous* version's data; the preview is now resolved against the version actually being downloaded.
+- The Local Models detail panel rebuilds a cached preview that is stuck in the error state instead of serving the broken cache indefinitely.
+- Gallery images are saved on Local-tab updates; `.json` and `.api_info.json` are refreshed when a model is updated.
+- Batch download skips models that are already installed and up to date.
+
+**Send to txt2img**
+- Infotext is built from the card's own metadata, with an embedded-PNG fallback offered when a card image has no meta.
+- SwarmUI embedded JSON is converted to A1111 infotext.
+- A **Negative prompt** line is always emitted, so prompt-only cards still send correctly.
+- The `#paste` click is deferred so Send-to-txt2img no longer clears the prompt it just filled.
+- Stale Send-to-txt2img buttons in cached HTML sidecars are rewired.
+
+**Account (MCP)**
+- Added `scripts/civitai_mcp.py` and a passive account-status badge on the Dashboard, auto-connected with the saved API key. The badge hides itself on failure instead of showing an alarming error.
+
+**Performance**
+- Bulk download scans the model tree once per batch and respects the active base-model filter when picking the newest matching version.
+- Installed-version detection reads from a known-files index instead of walking the tree per card.
+
+**Refactors**
+- Extracted HTML builders from `update_model_info` into `scripts/civitai_html_builder.py` (with tests).
+- Browser filter defaults persist to an extension-local JSON file.
+
+### v0.9.0 — CivitAI Domain Support, Update Mode Isolation & Download Resilience
+- Added centralized domain helper (`get_civitai_domain()`) to replace all hardcoded `civitai.com` URLs across the extension.
+- Added `civitai_sfw_only` checkbox setting (default: off → `civitai.red`) to toggle between domains.
+- Fixed search-box direct-link parser to recognize both `civitai.com` and `civitai.red` URLs.
+- Updated all API calls, model page links, uploader profile links, `Referer` headers, and JSON sidecar `modelPageURL` fields to use the configured domain.
+- `initial_model_page`: verify `gl.update_mode` before resetting state; ignore Browser-tab filters when Update Mode is active.
+- `download_create_thread`: on SHA256 mismatch, re-query `/api/v1/model-versions/{version_id}` to detect silent file updates by the author.
+- `create_model_item` / `selected_to_queue`: propagate `version_id` through the download queue for post-download API recheck.
+- `resolve_ambiguity`: defensively sync `model_sha256` and `model_filename` with the chosen candidate.
+- Hardened `initial_model_page` and `update_model_info` against malformed `gl.json_data` (e.g. SHA256 ambiguity dicts without `items`/`metadata`).
+- Exact search restricted to Model name only — CivitAI API does not support quoted search for Tag or User name.
+- Batch download internal loop eliminates Gradio event-queue gaps between items.
+- Timeout increased to 30s with automatic retry (up to 3×) for network failures.
+- SHA256 verification buffer increased from 1MB to 8MB.
+- Update list sorted by file modification time (most recent first).
+- Fix re-trigger loop on `queue_trigger` preventing duplicate download executions.
+
+### v0.8.3 — Safer Delete Flow for Installed/Outdated Models
+- Browser version dropdown now defaults to an installed version whenever one exists, even when updates are available.
+- This preserves delete action availability for models that are installed but outdated.
+- Added a delete failsafe for card quick delete: if multiple installed versions exist, quick delete is canceled and the user is instructed to pick the exact installed version in the Browser panel before deleting.
+- Installed-model Browser loading now keeps unmatched files visible as local-only entries while still using API data for matched models.
+
+### v0.8.2 — Checkpoint SHA256 Cache Sync
+- Added automatic SHA256 cache sync for checkpoints right after successful download completion.
+- Added a manual `Sync checkpoint SHA256 cache` button in Update Models to reconcile local checkpoints against Forge cache.
+- Added local checkpoint hash registry (`lib/models/checkpoint_hashes.json`) to track synced entries and clean stale records for deleted files.
+
+### v0.8.1 — Trigger Word Bugfixes & Resilience
+- Fixed an issue where the local trigger word fallback process ignored API groups and flattened words into single lines.
+- Fixed an issue where "Update model info & tags" didn't safely persist incoming `trainedWords` groups natively to the local cache.
+- Added exponential backoff retry mechanism to API calls returning temporary 50x server errors, saving "Update models" loops from failing silently on affected files.
+- Moved trigger word row buttons (📋 / ➕) to the left side of the text in the preview panel.
+
+### v0.8.0 — Trigger Word Consolidation
+- Consolidated trigger words from `.safetensors` metadata, local `.json` `activation text`, and API `trainedWords`
+- Added case-insensitive deduplication while preserving original order
+- Model info now uses local consolidated trigger words first, with API fallback when local cache is unavailable
+
+### v0.7.4 — Wan I2V/T2V Differentiation
+- Wan card badges now distinguish `I2V`, `T2V`, and `TI2V` subtypes (API already returns specific `baseModel` values)
+- New setting `civitai_neo_wan_subfolder_by_type` (OFF by default): splits Wan downloads into `Wan/I2V/`, `Wan/T2V/`, `Wan/TI2V/` subfolders
+- Fixed multi-level subfolder "already organized" check (was using `os.path.basename`, broke for `Wan/I2V` paths)
+- Fixed Flux.2 Klein 4B/9B and Flux.2 D showing `F1` badge — now correctly shows `F2`
+
+### v0.7.3 — Per-group Trigger Word Rows
+- Each trigger word group gets its own row with individual copy and add-to-prompt buttons
+- LORA tag row (`<lora:filename:1>`) shown as first entry in purple/monospace
+- Clipboard copy with ✓ visual feedback (1.5s)
+- "Add all to prompt" button when multiple groups exist
+
+### v0.7.2 — Bug Fixes
+- Fixed wildcard base-model subfolder being applied in GUI even when `wildcard_organize_by_base` is OFF (`civitai_api.py` path calculation was missing the wildcard guard)
+- Fixed delete-by-SHA256 silently failing — `json_base` path not joined with `root`, making `os.path.exists` search in CWD instead of the model directory
+
+### v0.7.1 — Wildcard Download Improvements
+- Own subfolder per wildcard download (sd-dynamic-prompts compatible)
+- Flat zip extraction — no double-nesting when the zip has internal folders
+- Skip preview/gallery images for Wildcards
+- New settings: `wildcard_own_folder` (ON by default), `wildcard_organize_by_base` (OFF by default)
+
+### v0.6.3 — Download Reliability
+- **File integrity check** — every download is verified against CivitAI's expected hash after completing; corrupted or incomplete files are detected and removed automatically
+- **Faster batch queueing** — adding many models to the queue is now instant; metadata is fetched only when each download actually starts, not at queue time
+- **Safer cancel** — cancelling a download or clearing the queue is now more reliable and won't cause hangs
+- **Aria2 auto-reconnect** — if the download engine crashes during a session, it automatically restarts and resumes the current download
+- **Skipped model feedback** — if a model can't be queued during batch selection, a visible error message appears in the Download Manager
+
+### v0.6.2 — Queue Persistence
+- **Download queue survives disconnects** — the queue is saved server-side; if your session ends (e.g. RunPod timeout), a restore banner appears next time you open the UI
+- **One-click restore** — re-queue all interrupted downloads with a single button click
+
+### v0.6.1 — Companion Files Banner
+- **Companion files guidance** — a warning banner appears when downloading models that require additional files (e.g. Wan 2.2, FLUX, Qwen), with specific instructions per architecture
+- **Background download fix** — downloads no longer stall when the browser tab is in the background
+
+### v0.6.0 — Creator Management
+- **Favorite creators** — mark creators as favorites; their cards get a gold glow and ⭐ badge
+- **Ban creators** — hide cards from creators you don't want to see; one-click toggle
+- **Persistent lists** — favorites and bans are saved to disk and restored across sessions
+- **Mutually exclusive** — favoriting a creator removes them from the ban list and vice versa
+
+### v0.5.0 — Dashboard Export & Rankings
+- **Export dashboard** — download your collection stats as CSV or JSON
+- **Top 10 largest files** — see which individual models take the most space
+- **Top 10 categories by file count**
+- **Orphan detection** — optional scan to find model files with missing or incomplete metadata
+
+### v0.4.5 — Removed Model Handling
+- **Graceful 404 handling** — when a model has been deleted from CivitAI, the extension shows the locally cached info instead of an error, with a clear warning banner
+
+### v0.4.4 — Model Info Polish
+- **LoRA activation syntax** — "Add to prompt" now inserts the correct `<lora:filename:1>` syntax automatically
+- **SHA256 in model info** — hash shown in the version details; click to select for easy copy
+- **Live progress bars** — Validate and Fix operations now show real-time progress
+
+### v0.4.3 — Organization Validator
+- **Validate organization** — read-only scan that shows which models are correctly placed, misplaced, or missing metadata
+- **Fix misplaced files** — move flagged models to the correct folders in one click; backup created automatically
+- **Instant undo** — revert the fix immediately without scrolling to the Undo section
+
+### v0.4.2
+- "Add to prompt" button now works in the model info overlay (CivitAI icon in txt2img/img2img)
+- Various crash fixes
+
+### v0.4.1
+- Shift+click on meta field buttons to append to prompt instead of replacing
+- Deleted models go to the OS recycle bin by default
+- Search settings now persist correctly across restarts
+
+### v0.4.0 — Update Intelligence
+- Dashboard banner showing outdated model counts after scanning
+- Batch update — select multiple outdated models and download all at once
+- Version comparison by model family (not just version name)
+- Retention policy on update: keep, move to trash, or replace
+
+### v0.3.x
+- Card color legend bar above the browser grid
+- DNS retry on transient network failures
+- Dashboard UX improvements (hide empty categories, scan summary)
+
+### v0.1.0 — Neo Baseline
+- Full Forge Neo / Gradio 4 compatibility
+- Auto-organization system with backup and rollback
+- Extended architecture support
