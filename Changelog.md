@@ -55,12 +55,19 @@ See also: [Roadmap](Roadmap)
 - Auto-organize recalculates defensively: a download about to land in a content-type root folder is redirected to the correct subfolder after fetching the model's `baseModel`.
 - Custom organization categories can be defined in Settings with a JSON pattern list.
 
+**Paths & model folders**
+- Added support for Forge Neo's multi-directory arguments. `--ckpt-dirs`, `--lora-dirs` and `--vae-dirs` are argparse append-lists, so they arrive as lists: passing one straight to `Path()` raised `TypeError`, which made `--ckpt-dirs` break folder resolution outright. Thanks to [@SillySilk](https://github.com/SillySilk) for the diagnosis and the fix ([#3](https://github.com/eduardoabreu81/sd-civitai-browser-neo/pull/3)).
+- `--lora-dirs` and `--vae-dirs` are now honoured. Both were silently ignored before: Neo declares `--lora-dir` with a non-empty default so it always won the lookup, and it declares no `--vae-dir` at all.
+- Library scans now read **every** configured directory, not just the download destination. Forge itself lists `[lora_dir, *lora_dirs]`, so resolving only the primary folder made models in the others look uninstalled to installed detection, organization, metadata verification and the Local Models tab.
+
 **Base models & formats**
 - Added `.gguf` to model file detection, local scan, installed-file detection, organization, and sidecar resolution.
 - Added Krea 2, LTXV, Ernie, Anima, Chroma, and Z-Image / Z-Image Turbo, with matching badges; the base-model list is restricted to what Forge Neo supports and kept sorted alphabetically.
 - Hardened the version filter against a `None` `baseModel`.
 
 **Download & preview**
+- Fixed "Download all selected" aborting with `AttributeError: 'list' object has no attribute 'get'`. The batch tree scan reads every `.json` under the model roots, but those folders also hold files that are not our sidecars — Dynamic Prompts wildcard lists in particular — and JSON allows an array, a string or a number at the top level. Non-dict payloads are now skipped instead of crashing the batch. The same guard was applied to SHA256 search and to update retention, which failed identically but had not been reported.
+- Fixed the Browser jumping back to page 1 every time a download finished. The post-download refresh was reusing the input set built for the search and refresh buttons, which deliberately blanks the page number; it now keeps the page you are on.
 - Preview images can be saved as JPEG (`preview_format`, `preview_jpeg_quality`); old `.preview.png`/`.png` duplicates are removed when switching format.
 - Aria2 retries with backoff on HTTP 429.
 - Fixed a false "Unable to load preview images" error on freshly-published versions: the extension retries through a second endpoint and, as a last resort, reuses the images already fetched for the model page — preserving per-image generation data instead of falling back to bare thumbnails.

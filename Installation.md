@@ -26,6 +26,22 @@ Two things are worth setting up before you start:
 
 Nothing else is required. Auto-organization, LoRA category sorting, and the native card theme are all opt-in — see [Auto-Organization](Feature-Auto-Organization) and [Native Extra Networks Cards](Feature-Native-Cards).
 
+## Multiple model directories
+
+Forge Neo can register more than one directory per model type:
+
+```
+--ckpt-dirs "D:\checkpoints" --lora-dirs "G:\LORAS" --lora-dirs "H:\more-loras"
+```
+
+These are append-style flags, so repeating one adds another directory rather than replacing it. The extension handles them as follows:
+
+- **Reading** — every directory is scanned. Installed detection, organization, metadata verification and the Local Models tab see models in all of them, matching what Forge itself lists.
+- **Writing** — a new download goes to the **first** directory given for that type. Use the **Custom sub-folder** field on the download panel if you need it somewhere else.
+- The default folder (`models/Lora`, `models/Stable-diffusion`, `models/VAE`) stays in the scan even when extra directories are configured.
+
+Without these flags nothing changes, and on Automatic1111 or Forge Classic — where the flags do not exist — they are simply never consulted.
+
 ## Optional: Aria2
 
 Downloads use Aria2 by default for multi-connection speed. If your environment blocks it, turn off **Download models using Aria2** in **Settings → CivitAI Browser Neo — Downloads** and the extension falls back to a plain HTTP download. Aria2 must also be off when downloading through a proxy.
