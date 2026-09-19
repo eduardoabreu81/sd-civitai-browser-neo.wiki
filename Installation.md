@@ -21,7 +21,7 @@ The extension appears as a **CivitAI Browser Neo** tab with five sub-tabs: **Bro
 
 Two things are worth setting up before you start:
 
-1. **API key** — **Settings → CivitAI Browser Neo → Personal CivitAI API key**. Required to download early-access, paid, and private models, and to show the account badge on the Dashboard. Create one in your CivitAI account settings. Requires a UI reload.
+1. **API key** — **Settings → CivitAI Browser Neo → Personal CivitAI API key**. Required to download early-access, paid, and private models. Create one in your CivitAI account settings. Requires a UI reload.
 2. **Domain** — **SFW only (use civitai.com)** is off by default, which routes API calls through `civitai.red` (the full catalog). Turn it on to restrict everything to `civitai.com`. See [Settings Reference](Settings-Reference).
 
 Nothing else is required. Auto-organization, LoRA category sorting, and the native card theme are all opt-in — see [Auto-Organization](Feature-Auto-Organization) and [Native Extra Networks Cards](Feature-Native-Cards).

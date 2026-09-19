@@ -11,7 +11,7 @@ This wiki holds the **detailed** documentation — the README stays a quick tour
 
 - [Installation](Installation) — install, requirements, and first run
 - [Changelog](Changelog) · [Roadmap](Roadmap) — what shipped, what's next
-- [Settings Reference](Settings-Reference) — all 50 options, with keys and defaults
+- [Settings Reference](Settings-Reference) — all 49 options, with keys and defaults
 
 ## Features
 
@@ -22,11 +22,11 @@ This wiki holds the **detailed** documentation — the README stays a quick tour
 | [LoraDex](Feature-LoraDex) | LoRA category management and category-based organization |
 | [Downloads & Previews](Feature-Downloads) | Queue, Aria2, integrity checks, preview format, gallery images |
 | [Auto-Organization](Feature-Auto-Organization) | Subfolders by base model and/or LoRA category, validate, fix, undo |
-| [Metadata Maintenance](Feature-Metadata-Maintenance) | Verify local metadata, Resolve via CivArchive, Mark for review |
+| [Metadata Maintenance](Feature-Metadata-Maintenance) | Verify local metadata, Resolve via CivArchive, Fetch official tags, Mark for review |
 | [Paid vs. Early Access](Feature-Paid-vs-Early-Access) | CivitAI's two paywalls, how they're told apart, and how to hide each |
 | [Native Extra Networks Cards](Feature-Native-Cards) | Badges and the opt-in CivitAI-style theme for WebUI's own cards |
 | [Model Info & Send to txt2img](Feature-Model-Info) | Detail panel, trigger words, meta field buttons, infotext |
-| [Dashboard](Feature-Dashboard) | Disk usage analysis, rankings, export, account badge |
+| [Dashboard](Feature-Dashboard) | Disk usage analysis, rankings, export |
 
 ## Reference
 

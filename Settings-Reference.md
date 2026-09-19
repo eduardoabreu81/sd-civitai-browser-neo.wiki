@@ -7,7 +7,6 @@ Every option this extension registers, extracted from `scripts/civitai_gui.py`. 
 | Setting | Key | Default | What it does |
 |---|---|---|---|
 | Personal CivitAI API key | `custom_api_key` | *(empty)* | You can create your own API key in your CivitAI account settings, this required for some downloads. Requires UI reload |
-| Account badge (MCP connection) | `account_features_mcp` | `on` | Connects automatically with your API key to show the CivitAI account badge on the Dashboard. Turn off to disable the badge. Requires UI reload |
 | SFW only (use civitai.com) | `civitai_sfw_only` | `off` | When enabled, all CivitAI links and API calls use civitai.com. Disable for full access via civitai.red. Requires UI reload |
 | Hide early access models | `hide_early_access` | `off` | Versions inside a timed early-access window: they cost Buzz now and become free once the window ends |
 | Hide paid models | `hide_paid_models` | `off` | Versions behind a permanent Buzz purchase. Unlike early access, these never become free |

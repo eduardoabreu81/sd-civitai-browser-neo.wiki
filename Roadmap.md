@@ -34,11 +34,17 @@ Shipped milestones and what is planned next. Details of each shipped item are in
 - Explicit GGUF support across download, organization, local review, and metadata flows
 - Passive account badge on the Dashboard
 
+### v1.0.1 — Reliable Batch Downloads & Smarter LoraDex *(complete)* ✅
+- Batch-download selection snapshot and Browser/Local state isolation
+- Custom LoRA categories, bulk category review, and misclassification fixes
+- Official CivitAI tags captured on download and backfillable on demand with **Fetch official tags**
+- Removed the account status badge — broken since an August 2026 CivitAI API change
+
 ### v1.1.0 — Curation Depth *(planned)*
 - **Cross-source SHA256 double-check** against CivitAI metadata when external sources provide or allow resolving a file hash
 - **Not found on CivitAI** filter, as a state distinct from "Deleted from CivitAI"
 - **Hugging Face curated catalog** for safer discovery of Forge-compatible repositories (until then, HF stays URL-only)
-- **Organization by Tag — Phase 1**: save CivitAI tags to the `.json` sidecar; editable user-tags field in the model panel
+- **Organization by Tag — Phase 1 (partial)**: saving CivitAI tags to the `.json` sidecar shipped in v1.0.1; an editable user-tags field in the model panel is still planned
 - **Organization by Tag — Phase 2**: pick "anchor" tags in the Organization tab → models with that tag sort into `<type>/<tag>/` subfolders, independent of base-model organization
 - Saved search presets
 - Favorites in creator/user search

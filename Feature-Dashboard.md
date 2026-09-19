@@ -11,8 +11,6 @@ You'll see:
 
 Results can be exported as CSV or JSON.
 
-The Dashboard also shows a passive **account status badge**: it auto-connects with your saved API key and displays the connected CivitAI username. No actions are tied to it — if the connection fails, the badge simply hides itself.
-
 ---
 
 Related: [Metadata Maintenance](Feature-Metadata-Maintenance) · [Settings Reference](Settings-Reference)

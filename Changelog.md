@@ -94,6 +94,29 @@ See also: [Roadmap](Roadmap)
 - Extracted HTML builders from `update_model_info` into `scripts/civitai_html_builder.py` (with tests).
 - Browser filter defaults persist to an extension-local JSON file.
 
+### v1.0.1 — Reliable Batch Downloads & Smarter LoraDex
+
+**Downloads**
+- Fixed "Download all selected" losing entries when rapid checkbox changes outraced the click — the live Browser selection is now snapshotted at click time instead of read from a shared list.
+- Isolated Browser and Local Models state: selections, hidden-card state, installed/creator filters, and model resolution from one tab no longer leak into the other.
+- The download queue now reports how many selected models were received, enqueued, already current, or skipped, and explains in the queue UI why already-installed current models were skipped.
+
+**LoraDex**
+- Categories are no longer limited to the built-in list — type any name, and suggestions now also draw from your own folder structure, existing sidecars, and each model's tags.
+- Added bulk review: apply changes across every page at once (not just the current page), sort by "least confident first," and select multiple rows to set them together.
+- Fixed style LoRAs being misclassified as Slider or Character — slider detection no longer runs against plain description text, keyword matching respects word boundaries, and ties between categories are scored (tags > name > description) instead of picking whichever category happened to be checked first.
+- Fixed "Sort LoRAs into category subfolders" silently doing nothing for anyone whose `--lora-dir` folder isn't literally named `Lora` — model roots are now resolved by the configured path instead of by folder name.
+- Choosing "None" as a category now actually sticks, instead of being re-suggested the next time you visit.
+
+**Tags**
+- Official CivitAI tags are now saved automatically on every download — previously they were only written when "Save info after download" was checked.
+- Added **Fetch official tags** (Organization tab, with a shortcut in LoraDex) to backfill tags for models you already have, without a full re-scan.
+
+**Fixes**
+- Fixed individual meta-field sends (e.g. clicking just the Prompt row) silently resetting the Sampler/Schedule type in txt2img.
+- Fixed a conflict with other extensions that could break every extension's imports at once (`ModuleNotFoundError` from a shared `scripts` namespace) — thanks to the reporter of issue #5.
+- Removed the CivitAI account status badge on the Dashboard; it stopped working after an upstream CivitAI API change in August 2026 and never recovered.
+
 ### v0.9.0 — CivitAI Domain Support, Update Mode Isolation & Download Resilience
 - Added centralized domain helper (`get_civitai_domain()`) to replace all hardcoded `civitai.com` URLs across the extension.
 - Added `civitai_sfw_only` checkbox setting (default: off → `civitai.red`) to toggle between domains.

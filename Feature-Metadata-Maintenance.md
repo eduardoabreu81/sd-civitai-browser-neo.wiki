@@ -19,6 +19,14 @@ The most common cause is a by-hash lookup: when a model was identified by SHA256
 
 When the verification finds problems, **🗄️ Resolve via CivArchive** appears. It queries CivArchive — a mirror that keeps records of models removed from CivitAI — and restores real metadata for the affected files, so delisted models keep working names, versions, and previews instead of decaying into unidentifiable files.
 
+## Fetch official tags
+
+New downloads save their official CivitAI tags automatically, but models downloaded before that shipped — or added outside the extension — may have none. **🏷️ Fetch official tags** backfills them: it reuses the CivitAI model id already cached in each sidecar, so it needs no re-hashing and no full library scan, and it groups files by model id so several files from the same listing cost a single request. Only files missing tags are touched, unless "Refresh tags that already exist" is checked.
+
+Files with no cached model id are skipped and counted separately — run **Update info & tags** first to resolve those by hash. If a listing 404s, the tool falls back to CivArchive, the same mirror **Resolve via CivArchive** uses.
+
+Tags feed [LoraDex](Feature-LoraDex)'s category auto-suggestion, so keeping them current improves how well categories get guessed.
+
 ## Mark for review
 
 The model detail panel and the model overlay have a **Mark for review** button for anything you want to revisit — a suspect duplicate, a file you may want to delete, a model whose metadata looks wrong. The status is stored in `config_states/local_review_status.json`, keyed by uppercase SHA256, so it survives renames and re-organization.
