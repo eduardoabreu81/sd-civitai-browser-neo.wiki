@@ -22,6 +22,8 @@ When the verification finds problems, **🛠️ Resolve issues** appears. Each k
 - **Removed from CivitAI** — looked up on CivArchive, a mirror that keeps records of models removed from CivitAI, so delisted models keep working names, versions, and previews instead of decaying into unidentifiable files.
 - **Mismatched metadata** — these models are still on CivitAI, so their info is downloaded again from CivitAI itself, using the exact version saved with the file (not the file hash, which is what caused the mix-up in the first place).
 
+A recovered model shows its real page wherever the extension displays one: the Local Models card and detail panel, the popup from the CivitAI button on txt2img/img2img cards, "send to Browser", and saved `.html` files. That page has the model's name, creator, description, trigger words, sample images, a link to its CivArchive page, and the download mirrors CivArchive knows about. If you still have the original page saved from before the model was removed, that page is shown first, with a "removed" notice.
+
 Before anything is written, the result is checked against the model the file is supposed to be. If a source answers with a different model, or doesn't answer at all, the file is left exactly as it was. The final report shows how many were recovered, repaired, or left untouched.
 
 ## Fetch official tags
