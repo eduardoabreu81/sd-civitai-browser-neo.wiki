@@ -26,6 +26,15 @@ A recovered model shows its real page wherever the extension displays one: the L
 
 Before anything is written, the result is checked against the model the file is supposed to be. If a source answers with a different model, or doesn't answer at all, the file is left exactly as it was. The final report shows how many were recovered, repaired, or left untouched.
 
+## Updating models that are no longer on CivitAI
+
+**📝 Update info & tags** and **🖼️ Update previews** get their data from CivitAI, so on their own they skip models that were removed from it. Tick **Also update models missing from CivitAI using CivArchive** in the scan options to include them. The update then runs in two passes:
+
+1. Every model still on CivitAI is updated from CivitAI, as usual.
+2. Every model CivitAI couldn't provide is looked up on CivArchive by its file hash, and gets the same update from there: trigger words, description, base model and tags (plus the HTML page if "Save an HTML file" is ticked), or its preview image.
+
+A model only counts as missing once CivitAI confirms it. If a request fails, the model is skipped, so a network problem can never replace a live model's info with archive data. The model's CivitAI ID and page link in its `.json` are left unchanged. At the end, a summary shows how many models were updated from CivArchive and how many CivArchive doesn't have.
+
 ## Fetch official tags
 
 New downloads save their official CivitAI tags automatically, but models downloaded before that shipped — or added outside the extension — may have none. **🏷️ Fetch official tags** backfills them: it reuses the CivitAI model id already cached in each sidecar, so it needs no re-hashing and no full library scan, and it groups files by model id so several files from the same listing cost a single request. Only files missing tags are touched, unless "Refresh tags that already exist" is checked.
