@@ -15,15 +15,20 @@ Transient API failures are not counted as delisting. A single model that returns
 
 The most common cause is a by-hash lookup: when a model was identified by SHA256 rather than by id, the resulting record could be written next to the *wrong* file, leaving one model claiming another's identity. That write path was fixed in v1.0.0, but sidecars already corrupted by it stay corrupted until you verify and re-resolve them — which is what this tool is for.
 
-## Resolve via CivArchive
+## Resolve issues
 
-When the verification finds problems, **🗄️ Resolve via CivArchive** appears. It queries CivArchive — a mirror that keeps records of models removed from CivitAI — and restores real metadata for the affected files, so delisted models keep working names, versions, and previews instead of decaying into unidentifiable files.
+When the verification finds problems, **🛠️ Resolve issues** appears. Each kind of problem is fixed from the source that can actually fix it:
+
+- **Removed from CivitAI** — looked up on CivArchive, a mirror that keeps records of models removed from CivitAI, so delisted models keep working names, versions, and previews instead of decaying into unidentifiable files.
+- **Mismatched metadata** — these models are still on CivitAI, so their info is downloaded again from CivitAI itself, using the exact version saved with the file (not the file hash, which is what caused the mix-up in the first place).
+
+Before anything is written, the result is checked against the model the file is supposed to be. If a source answers with a different model, or doesn't answer at all, the file is left exactly as it was. The final report shows how many were recovered, repaired, or left untouched.
 
 ## Fetch official tags
 
 New downloads save their official CivitAI tags automatically, but models downloaded before that shipped — or added outside the extension — may have none. **🏷️ Fetch official tags** backfills them: it reuses the CivitAI model id already cached in each sidecar, so it needs no re-hashing and no full library scan, and it groups files by model id so several files from the same listing cost a single request. Only files missing tags are touched, unless "Refresh tags that already exist" is checked.
 
-Files with no cached model id are skipped and counted separately — run **Update info & tags** first to resolve those by hash. If a listing 404s, the tool falls back to CivArchive, the same mirror **Resolve via CivArchive** uses.
+Files with no cached model id are skipped and counted separately — run **Update info & tags** first to resolve those by hash. If a listing 404s, the tool falls back to CivArchive, the same mirror **Resolve issues** uses for delisted models.
 
 Tags feed [LoraDex](Feature-LoraDex)'s category auto-suggestion, so keeping them current improves how well categories get guessed.
 
