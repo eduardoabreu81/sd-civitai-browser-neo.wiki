@@ -10,6 +10,7 @@ Every option this extension registers, extracted from `scripts/civitai_gui.py`. 
 | SFW only (use civitai.com) | `civitai_sfw_only` | `off` | When enabled, all CivitAI links and API calls use civitai.com. Disable for full access via civitai.red. Requires UI reload |
 | Hide early access models | `hide_early_access` | `off` | Versions inside a timed early-access window: they cost Buzz now and become free once the window ends |
 | Hide paid models | `hide_paid_models` | `off` | Versions behind a permanent Buzz purchase. Unlike early access, these never become free |
+| Show a "N versions" badge on cards with several versions | `civitai_neo_show_versions_badge` | `on` | Counts the downloadable versions inside the active base-model filter. Download only takes the selected one; tick the ones you want under "Versions to download" in the model panel |
 | Hide sub-folders that start with a `.` | `dot_subfolders` | `on` | — |
 | Use local HTML file for model info | `use_local_html` | `off` | Uses the matching local HTML file when pressing CivitAI button on model cards in txt2img and img2img |
 | Use local images in the HTML | `local_path_in_html` | `off` | Only works if all images of the corresponding model are downloaded |

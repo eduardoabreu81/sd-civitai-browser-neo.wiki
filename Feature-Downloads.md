@@ -11,6 +11,16 @@ Every download goes through a server-side queue, so the UI never blocks and mult
 - **Skip what you already have** — "Download all selected" skips models that are already installed and up to date.
 - **Base-model filter respected** — a bulk download picks the newest version *matching the active Browser filter*, not the global newest. Without this, filtering for SDXL and hitting download-all could pull a Chroma or Anima version instead.
 
+## Pages with several versions
+
+Creators often publish several models on one page: poses, faces, outfits, or one LoRA per base model. Download used to take only the selected version (or, in a batch, the newest one), with nothing to say there was more.
+
+- **N versions badge** — a card shows it when the page has more than one downloadable version inside the active base-model filter. Early access and paid versions are not counted. Turn it off with `civitai_neo_show_versions_badge`.
+- **Versions to download** — the model panel lists every version of the page inside the base filter, with `[Installed]`, `(Early Access)` and `(Paid)` marked. The version dropdown still decides what the panel shows; the checklist decides what **Download model** queues. Only the shown version starts ticked.
+- **The shown version** downloads exactly as before, with the file, filename and folder from the panel. **Other ticked versions** are queued as additions: nothing installed is replaced, they use the API filename and the batch folder rules, and installed or gated ticks are skipped.
+- **Filename clashes** — when an added version would land on the same filename as a queued or existing file, the version name is appended (`ABG_Krea 2.safetensors`, then `_2`, `_3`).
+- **Batches** — ticks are remembered per model until they are queued. **Download all selected** queues them instead of the automatic choice for that model, and lists the models that still have free versions left behind.
+
 ## Aria2
 
 Downloads use Aria2 by default for multi-connection speed (`use_aria2`, 64 connections by default).

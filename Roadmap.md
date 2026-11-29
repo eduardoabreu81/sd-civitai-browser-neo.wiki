@@ -40,7 +40,16 @@ Shipped milestones and what is planned next. Details of each shipped item are in
 - Official CivitAI tags captured on download and backfillable on demand with **Fetch official tags**
 - Removed the account status badge — broken since an August 2026 CivitAI API change
 
-### v1.1.0 — Curation Depth *(planned)*
+### v1.0.2 — Safer Updates & Correct Install Paths *(complete)* ✅
+
+### v1.0.3 — Video Previews & Correct Early-Access Checks *(complete)* ✅
+
+### v1.1.0 — Multi-Version Pages *(complete)* ✅
+- **N versions** card badge for pages with several downloadable versions inside the base filter
+- **Versions to download** checklist in the model panel; Download queues what is ticked
+- Download all selected honors the ticks, with a summary of versions left behind
+
+### v1.2.0 — Curation Depth *(planned)*
 - **Cross-source SHA256 double-check** against CivitAI metadata when external sources provide or allow resolving a file hash
 - **Not found on CivitAI** filter, as a state distinct from "Deleted from CivitAI"
 - **Hugging Face curated catalog** for safer discovery of Forge-compatible repositories (until then, HF stays URL-only)
