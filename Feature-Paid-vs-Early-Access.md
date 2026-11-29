@@ -33,6 +33,12 @@ gated version with a silent redirect to its purchase page, which used to surface
 confusing Aria2 error. The browser now detects the gate up front and explains which one
 applies, so you know whether waiting is an option.
 
+The check looks at **the version you are downloading**, not the model as a whole. A model
+whose newest versions are in early access can still have older versions that are free, and
+those download normally. If the browser cannot tell which version a download belongs to, it
+skips its own check and lets CivitAI decide: a gated version is still caught when CivitAI
+redirects to its purchase page.
+
 **Hiding them.** Two independent settings under **Settings → CivitAI Browser Neo**:
 
 - **Hide early access models** — hides only the timed kind
