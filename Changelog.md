@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Roadmap](Roadmap)
 
+### v1.0.3 — Video Previews & Correct Early-Access Checks
+
+- **Free versions download even when newer ones are in early access** — on a model whose newest versions are still in early access, picking an older, free version no longer fails with "is in Early Access". The check now looks at the version you selected instead of the model's newest one. See [Paid vs. Early Access](Feature-Paid-vs-Early-Access).
+- **Video previews for clip-only models** — when a model version lists only videos on CivitAI (common for Wan, LTX and other video models), the first clip is saved as `<model>.preview.mp4` (or `.webm`) so Forge Neo shows it on the card. The clip is resized by CivitAI's CDN, so no local ffmpeg is needed, and it moves or renames along with the model.
+
 ### v1.0.2 — Safer Updates & Correct Install Paths
 
 - **Updates never delete another family's file** — on a model page that publishes versions for several base models (e.g. an Anima and a MOSS Image LoRA), downloading one no longer treats the other as its "old version" and removes it. An update that changes base model now keeps the old file next to the new one.
