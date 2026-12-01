@@ -1,26 +1,36 @@
 # Supported Model Types
 
-| Architecture | Notes |
-|---|---|
-| SD 1.x / SD 2.x | Classic Stable Diffusion |
-| SDXL | Base SDXL and derivatives |
-| Pony | Pony V6 and variants |
-| Illustrious | Illustrious XL |
-| NoobAI | NoobAI (Illustrious-based) |
-| FLUX | Dev, Krea, Kontext, Klein |
-| Krea 2 | Krea 2 turbo and related variants |
-| Wan | Wan 2.2 — text/image to video |
-| Qwen | Qwen-Image, Qwen-Image-Edit |
-| Z-Image | Z-Image, Z-Image Turbo |
-| LTXV | LTXV video/image model family |
-| Lumina | Lumina-Image 2.0 |
-| Anima | Anima |
-| Chroma | Chroma1-HD |
-| Ernie | Ernie-Image / Ernie-Image-Turbo |
-| Cascade | Stable Cascade |
-| SVD | Stable Video Diffusion |
-| Hunyuan | Hunyuan |
-| Other | Catch-all; fully configurable |
+The **Base model** filter (Browser, Local Models and LoraDex) lists only the architectures Forge Neo can run, either natively or through a Forge Neo extension. CivitAI offers many more base models, but models Forge Neo cannot load are left out on purpose. The list was last checked against CivitAI's `/api/v1/enums` on 2026-12-01.
+
+| Architecture | Filter labels | Folder | Runs in Forge Neo |
+|---|---|---|---|
+| SD 1.x | SD 1.4, SD 1.5, SD 1.5 Hyper, SD 1.5 LCM | `SD/` | Native |
+| SDXL | SDXL 0.9, SDXL 1.0, SDXL 1.0 LCM, SDXL Distilled, SDXL Hyper, SDXL Lightning | `SDXL/` | Native |
+| Pony | Pony, Pony V7 | `Pony/` | Native |
+| Illustrious | Illustrious | `Illustrious/` | Native |
+| NoobAI | NoobAI | `NoobAI/` | Native |
+| FLUX.1 | Flux.1 D, Flux.1 Krea, Flux.1 Kontext, Flux.1 S | `Flux.1/` | Native |
+| FLUX.2 Klein | Flux.2 Klein 4B, 4B-base, 9B, 9B-base | `Flux.2/` | Native (Klein only, not FLUX.2 Dev) |
+| FLUX.3 Klein | Flux.3 Klein, Flux.3 Klein-base | `Flux.3/` | [flux3-image-forge-neo](https://github.com/eduardoabreu81/flux3-image-forge-neo) |
+| Krea 2 | Krea 2, Krea 2 Turbo | `Krea/` | Native |
+| Wan | Wan Video, Wan Video 1.3B t2v, 14B t2v, 14B i2v 480p / 720p, 2.2 I2V-A14B, 2.2 T2V-A14B, 2.5 T2V, 2.5 I2V | `Wan/` (optional `I2V/`, `T2V/`, `TI2V/` subfolders) | Native (Wan 2.2 14B) |
+| LTX | LTXV | `LTX/` | Kept for browsing; [ltx-video-forge-neo](https://github.com/eduardoabreu81/ltx-video-forge-neo) runs the LTX-2 family |
+| LTX 2 | LTXV2, LTXV 2.3, LTXV 2.5 | `LTX 2/` | [ltx-video-forge-neo](https://github.com/eduardoabreu81/ltx-video-forge-neo) |
+| Qwen-Image | Qwen | `Qwen/` | Native |
+| Qwen-Image 2.1 | Qwen 2.1 | `Qwen 2.1/` | Native, or [qwen2.1-forge-neo](https://github.com/eduardoabreu81/qwen2.1-forge-neo) |
+| MiniMax H3 | MiniMax H3 (video), MiniMax H3 Image | `MiniMax H3/` | [minimax-h3-forge-neo](https://github.com/eduardoabreu81/minimax-h3-forge-neo) |
+| MOSS-Image | MOSS Image (SFT and Base) | `MOSS Image/` | Native (Forge Neo 2.31+), or [moss-image-forge-neo](https://github.com/eduardoabreu81/moss-image-forge-neo) |
+| FIBO 2.0 | Fibo 2.0, Fibo 2.0 Turbo | `Fibo/` | [fibo2-forge-neo](https://github.com/eduardoabreu81/fibo2-forge-neo) |
+| Ming-Image | Ming Image Design 0.1, Ming Image Design Layer 0.1 | `Ming Image/` | [ming-image-forge-neo](https://github.com/eduardoabreu81/ming-image-forge-neo) |
+| Iris 3B | Iris 3B (Hugging Face, ModelScope and local files only; CivitAI has no label) | `Iris 3B/` | [iris-3b-forge-neo](https://github.com/eduardoabreu81/iris-3b-forge-neo) |
+| Z-Image | ZImageBase, ZImageTurbo | `Z-Image/` | Native |
+| Ernie-Image | Ernie | `Ernie/` | Native |
+| Lumina | Lumina | `Lumina/` | Native |
+| Anima | Anima | `Anima/` | Native |
+| Chroma | Chroma | `Chroma/` | Native |
+| Other | Other | — | Catch-all; fully configurable |
+
+**Not in the filter:** SD 2.x and SD 3.x (removed from Forge Neo), FLUX.2 Dev, Wan 2.2 TI2V-5B, the plain **Flux.3** label (API-only on CivitAI), and architectures Forge Neo does not load, such as Stable Cascade, SVD, HunyuanVideo, HiDream, AuraFlow, PixArt and Kolors. Files you already have with a removed label keep their card badge and folder (FLUX.2 Dev stays in `Flux.2/`, Wan 2.2 TI2V-5B in `Wan/`).
 
 **File formats:** `.safetensors`, `.ckpt`, `.gguf`, `.pt`, `.pth`, `.bin`, `.th`, `.vae`, and `.zip` (Wildcards).
 

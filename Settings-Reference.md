@@ -65,7 +65,7 @@ Every option this extension registers, extracted from `scripts/civitai_gui.py`. 
 | Enable debug logs for organization system | `civitai_neo_debug_organize` | `off` | Show detailed debug logs when organizing models. Useful for troubleshooting baseModel detection issues. |
 | Old version retention policy after model update | `civitai_neo_update_retention` | `replace` | 'keep' both files, 'move to _Trash' (subfolder next to old file), or 'replace' (delete old before downloading new) |
 | Sync card delete button visibility with selected version | `civitai_neo_sync_card_delete` | `on` | When enabled, the delete shortcut on outdated cards hides automatically if the selected version in the panel is not the installed one. Requires UI reload. |
-| Custom model categories (JSON format) | `civitai_neo_model_categories` | *(empty)* | Advanced: Customize folder names and detection patterns. Leave empty for defaults (SD, SDXL, Pony, Illustrious, FLUX, Wan, Qwen, Z-Image, Lumina, Anima, Cascade, PixArt, Playground, SVD, Hunyuan, Kolors, AuraFlow, Chroma) |
+| Custom model categories (JSON format) | `civitai_neo_model_categories` | *(empty)* | Advanced: Customize folder names and detection patterns. Leave empty for defaults (SD, SDXL, Pony, Illustrious, NoobAI, Flux.1, Flux.2, Flux.3, Krea, Wan, LTX, LTX 2, Qwen, Qwen 2.1, MiniMax H3, Ming Image, MOSS Image, Iris 3B, Z-Image, Ernie, Fibo, Lumina, Anima, Chroma) |
 
 ---
 

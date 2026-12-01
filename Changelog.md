@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Roadmap](Roadmap)
 
+### v1.1.1 — Base-Model Filters in Sync
+
+- **The base-model filter matches what Forge Neo runs today** — the list was checked again against CivitAI and the Forge Neo extensions. New: **MiniMax H3 Image**, **Fibo 2.0** and **Fibo 2.0 Turbo**, **Ming Image Design 0.1** and **Ming Image Design Layer 0.1**, with their own card badges and organization folders (`Fibo/`, `Ming Image/`; H3 Image goes to `MiniMax H3/`). See [Supported Model Types](Supported-Model-Types).
+- **Labels that find nothing or do not run are gone** — **SDXL Turbo** (CivitAI returns no models for it), **MOSS Image Base** (CivitAI merged it into **MOSS Image**, and Hugging Face and ModelScope results are now labeled the same way), **Flux.2 D** and **Wan Video 2.2 TI2V-5B** (Forge Neo runs Flux.2 Klein and Wan 2.2 14B only). Files you already have keep their badge and folder.
+
 ### v1.1.0 — Multi-Version Pages
 
 - **See when a page holds more than one version** — creators often publish several models or variants on one page (poses, faces, outfits, or one LoRA per base model). Cards now show an **N versions** badge when the page has more than one downloadable version inside your base-model filter (turn it off with **Show a "N versions" badge**).
