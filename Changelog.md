@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Roadmap](Roadmap)
 
+### v1.1.2 — Content Types in Sync
+
+- **New content types for the newer architectures** — the **Content type** filter now offers **UNet**, **TextEncoder**, **CLIP**, **LLM**, **VisionLanguage** and **CLIPVision**, as CivitAI does. Diffusion-only UNets (MiniMax H3, Krea 2, MOSS Image) go to the checkpoint folder. Text encoders, including CLIP, LLM and VisionLanguage uploads such as the Qwen3 encoders for Z-Image, go to `models/text_encoder` (or your `--text-encoder-dirs`), where Forge Neo's VAE / Text Encoder menu finds them. CLIP Vision models go to the IP-Adapter's `clip_vision` folder. See [Supported Model Types](Supported-Model-Types#content-types).
+- **Types Forge Neo cannot use are gone** — **Workflows**, **ComfyWorkflows** (ComfyUI workflows) and **Hypernetwork** no longer appear in the filter or in search results, even when no content type is selected.
+
 ### v1.1.1 — Base-Model Filters in Sync
 
 - **The base-model filter matches what Forge Neo runs today** — the list was checked again against CivitAI and the Forge Neo extensions. New: **MiniMax H3 Image**, **Fibo 2.0** and **Fibo 2.0 Turbo**, **Ming Image Design 0.1** and **Ming Image Design Layer 0.1**, with their own card badges and organization folders (`Fibo/`, `Ming Image/`; H3 Image goes to `MiniMax H3/`). See [Supported Model Types](Supported-Model-Types).

@@ -52,6 +52,9 @@ Shipped milestones and what is planned next. Details of each shipped item are in
 ### v1.1.1 — Base-Model Filters in Sync *(complete)* ✅
 - Base-model filter re-checked against CivitAI and the Forge Neo extensions: MiniMax H3 Image, Fibo 2.0 and Ming Image Design added; SDXL Turbo, MOSS Image Base, Flux.2 D and Wan Video 2.2 TI2V-5B removed
 
+### v1.1.2 — Content Types in Sync *(complete)* ✅
+- Content-type filter re-checked against CivitAI: UNet, TextEncoder, CLIP, LLM, VisionLanguage and CLIPVision added; Workflows, ComfyWorkflows and Hypernetwork removed
+
 ### v1.2.0 — Curation Depth *(planned)*
 - **Cross-source SHA256 double-check** against CivitAI metadata when external sources provide or allow resolving a file hash
 - **Not found on CivitAI** filter, as a state distinct from "Deleted from CivitAI"

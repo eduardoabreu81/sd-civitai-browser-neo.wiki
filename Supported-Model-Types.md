@@ -1,5 +1,31 @@
 # Supported Model Types
 
+## Content types
+
+The **Content type** filter lists the CivitAI types Forge Neo can use. It was last checked against CivitAI's `/api/v1/models` on 2026-12-05.
+
+| Content type | Download folder |
+|---|---|
+| Checkpoint, UNet | `models/Stable-diffusion` (or `--ckpt-dirs`). UNet files are diffusion-only checkpoints. |
+| LORA (includes LoCon and DoRA) | `models/Lora` (or `--lora-dirs`) |
+| TextualInversion | `models/embeddings` |
+| VAE | `models/VAE` (or `--vae-dirs`) |
+| TextEncoder, CLIP, LLM, VisionLanguage | `models/text_encoder` (or `--text-encoder-dirs`), listed in Forge Neo's VAE / Text Encoder menu |
+| CLIPVision | `models/ControlNetPreprocessor/clip_vision`, used by the built-in IP-Adapter |
+| Controlnet | `models/ControlNet` |
+| Upscaler | `models/ESRGAN` |
+| Detection | `models/adetailer` |
+| Poses | `models/Poses` |
+| Wildcards | `extensions/sd-dynamic-prompts/wildcards` |
+| AestheticGradient, MotionModule | the folders of their extensions |
+| Other | `models/Other` |
+
+UNet, CLIP, LLM and VisionLanguage share the folder (and default-subfolder setting) of Checkpoint and TextEncoder, so the Local Models, Organization and Dashboard tabs list only the folder type.
+
+**Not offered:** Workflows and ComfyWorkflows (ComfyUI workflows) and Hypernetwork (no loader in Forge Neo). Models of these types are hidden from search results too.
+
+## Base models
+
 The **Base model** filter (Browser, Local Models and LoraDex) lists only the architectures Forge Neo can run, either natively or through a Forge Neo extension. CivitAI offers many more base models, but models Forge Neo cannot load are left out on purpose. The list was last checked against CivitAI's `/api/v1/enums` on 2026-12-01.
 
 | Architecture | Filter labels | Folder | Runs in Forge Neo |
