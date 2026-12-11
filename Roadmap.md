@@ -55,7 +55,14 @@ Shipped milestones and what is planned next. Details of each shipped item are in
 ### v1.1.2 — Content Types in Sync *(complete)* ✅
 - Content-type filter re-checked against CivitAI: UNet, TextEncoder, CLIP, LLM, VisionLanguage and CLIPVision added; Workflows, ComfyWorkflows and Hypernetwork removed
 
-### v1.2.0 — Curation Depth *(planned)*
+### v1.2.0 — Organization Reads the File *(complete)* ✅
+- Validate Organization reads the safetensors header: the file wins over a conflicting CivitAI label, and existing family folders are reused
+- Organization scan lists the files not found on CivArchive
+- Display names in the content-type pickers
+- Per-family update status, Local **Update selected** scoped to the base-model filter, and same-named re-uploads detected as updates
+- **Send to txt2img** switches tabs; ComfyUI workflow metadata left out of the parameters
+
+### v1.3.0 — Curation Depth *(planned)*
 - **Cross-source SHA256 double-check** against CivitAI metadata when external sources provide or allow resolving a file hash
 - **Not found on CivitAI** filter, as a state distinct from "Deleted from CivitAI"
 - **Hugging Face curated catalog** for safer discovery of Forge-compatible repositories (until then, HF stays URL-only)
