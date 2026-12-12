@@ -2,9 +2,9 @@
 
 Full release history. The README carries only the current release; everything older lives here.
 
-See also: [Roadmap](Roadmap)
+See also: [Roadmap](Roadmap) · [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
-### v1.2.0 — Organization Reads the File
+## v1.2.0 - Organization Reads the File
 
 - **Validate Organization checks the file itself** — it used to trust CivitAI's base-model label alone, so it proposed moving Anima LoRAs listed as Krea 2 or Illustrious, renaming your `Fibo2/` and `Flux3/` folders to `Fibo/` and `Flux.3/`, and sending a FIBO 2 file listed as "Other" to `Other/`. It now reads the safetensors header: when the file and the label disagree, the file wins, files without metadata are organized by their header, an existing folder of the same family is reused instead of a new one, and "Other" never pulls a file out of its family folder. Text encoders are left out of base-model organization.
 - **Which files CivArchive does not know** — the Organization scan summary lists the files not found on CivArchive (and the ones that failed), relative to your models folder, instead of only counting them.
@@ -14,29 +14,29 @@ See also: [Roadmap](Roadmap)
 - **Fixed re-uploads show as updates** — a creator's fixed version uploaded under the same file name was taken for the installed one; the card now matches versions by their ID or hash, and the file name only for old installs without that information.
 - **Send to txt2img switches tabs again** — from the Browser tab it filled the prompt but stayed on the Browser; it now opens txt2img's Generation tab and scrolls to the prompt. Pictures made in ComfyUI no longer paste their whole workflow into the parameters, which took up to 5 seconds.
 
-### v1.1.2 — Content Types in Sync
+## v1.1.2 - Content Types in Sync
 
 - **New content types for the newer architectures** — the **Content type** filter now offers **UNet**, **TextEncoder**, **CLIP**, **LLM**, **VisionLanguage** and **CLIPVision**, as CivitAI does. Diffusion-only UNets (MiniMax H3, Krea 2, MOSS Image) go to the checkpoint folder. Text encoders, including CLIP, LLM and VisionLanguage uploads such as the Qwen3 encoders for Z-Image, go to `models/text_encoder` (or your `--text-encoder-dirs`), where Forge Neo's VAE / Text Encoder menu finds them. CLIP Vision models go to the IP-Adapter's `clip_vision` folder. See [Supported Model Types](Supported-Model-Types#content-types).
 - **Types Forge Neo cannot use are gone** — **Workflows**, **ComfyWorkflows** (ComfyUI workflows) and **Hypernetwork** no longer appear in the filter or in search results, even when no content type is selected.
 
-### v1.1.1 — Base-Model Filters in Sync
+## v1.1.1 - Base-Model Filters in Sync
 
 - **The base-model filter matches what Forge Neo runs today** — the list was checked again against CivitAI and the Forge Neo extensions. New: **MiniMax H3 Image**, **Fibo 2.0** and **Fibo 2.0 Turbo**, **Ming Image Design 0.1** and **Ming Image Design Layer 0.1**, with their own card badges and organization folders (`Fibo/`, `Ming Image/`; H3 Image goes to `MiniMax H3/`). See [Supported Model Types](Supported-Model-Types).
 - **Labels that find nothing or do not run are gone** — **SDXL Turbo** (CivitAI returns no models for it), **MOSS Image Base** (CivitAI merged it into **MOSS Image**, and Hugging Face and ModelScope results are now labeled the same way), **Flux.2 D** and **Wan Video 2.2 TI2V-5B** (Forge Neo runs Flux.2 Klein and Wan 2.2 14B only). Files you already have keep their badge and folder.
 
-### v1.1.0 — Multi-Version Pages
+## v1.1.0 - Multi-Version Pages
 
 - **See when a page holds more than one version** — creators often publish several models or variants on one page (poses, faces, outfits, or one LoRA per base model). Cards now show an **N versions** badge when the page has more than one downloadable version inside your base-model filter (turn it off with **Show a "N versions" badge**).
 - **Pick exactly which versions to download** — the model panel lists every version of the page under **Versions to download**, with `[Installed]`, `(Early Access)` and `(Paid)` marked. **Download model** queues what you tick: the version shown in the panel as before, the others as additions that never replace anything you have. Ticking another version also brings the Download button back when the shown one is already installed.
 - **Bulk downloads follow your picks** — versions ticked in the panel are remembered per model, and **Download all selected** queues them instead of the automatic choice. When a batch leaves free versions behind, a summary lists those models.
 - **Same-named versions never overwrite each other** — when two versions of a model share a filename, the extra one is saved with the version name appended instead of replacing the first.
 
-### v1.0.3 — Video Previews & Correct Early-Access Checks
+## v1.0.3 - Video Previews & Correct Early-Access Checks
 
 - **Free versions download even when newer ones are in early access** — on a model whose newest versions are still in early access, picking an older, free version no longer fails with "is in Early Access". The check now looks at the version you selected instead of the model's newest one. See [Paid vs. Early Access](Feature-Paid-vs-Early-Access).
 - **Video previews for clip-only models** — when a model version lists only videos on CivitAI (common for Wan, LTX and other video models), the first clip is saved as `<model>.preview.mp4` (or `.webm`) so Forge Neo shows it on the card. The clip is resized by CivitAI's CDN, so no local ffmpeg is needed, and it moves or renames along with the model.
 
-### v1.0.2 — Safer Updates & Correct Install Paths
+## v1.0.2 - Safer Updates & Correct Install Paths
 
 - **Updates never delete another family's file** — on a model page that publishes versions for several base models (e.g. an Anima and a MOSS Image LoRA), downloading one no longer treats the other as its "old version" and removes it. An update that changes base model now keeps the old file next to the new one.
 - **Same-named sibling versions told apart** — when an author reuses one filename across versions (`ABG.safetensors` for MOSS Image, Krea 2 and SDXL), only the version you actually have shows as installed; the others keep their Download button.
@@ -45,7 +45,7 @@ See also: [Roadmap](Roadmap)
 - **LoCon, DoRA and odd version names saved correctly** — LoCon and DoRA now follow the LoRA default subfolder and LoRA category sorting, switching to another file no longer shows raw `{BASEMODEL}`/`{AUTHOR}` placeholders in the install path, and version names such as `v1.5?` no longer leave characters Windows rejects in the filename (thanks to [kumapo0313](https://github.com/kumapo0313)).
 - **Auto-organize survives a file switch** — with auto-organization on, picking another file of a model you have not installed keeps its base-model folder (e.g. `Lora/SDXL/`) instead of falling back to the type root.
 
-### v1.0.1 — Reliable Batch Downloads & Smarter LoraDex
+## v1.0.1 - Reliable Batch Downloads & Smarter LoraDex
 
 **Downloads**
 - Fixed "Download all selected" losing entries when rapid checkbox changes outraced the click — the live Browser selection is now snapshotted at click time instead of read from a shared list.
@@ -68,7 +68,7 @@ See also: [Roadmap](Roadmap)
 - Fixed a conflict with other extensions that could break every extension's imports at once (`ModuleNotFoundError` from a shared `scripts` namespace) — thanks to the reporter of issue #5.
 - Removed the CivitAI account status badge on the Dashboard; it stopped working after an upstream CivitAI API change in August 2026 and never recovered.
 
-### v1.0.0 — First Stable Release
+## v1.0.0 - First Stable Release
 
 **Multi-Source Browser**
 - Added a browser source adapter foundation (`scripts/browser_sources/`) with a Browser Source selector in the Browser tab.
@@ -158,7 +158,8 @@ See also: [Roadmap](Roadmap)
 - Extracted HTML builders from `update_model_info` into `scripts/civitai_html_builder.py` (with tests).
 - Browser filter defaults persist to an extension-local JSON file.
 
-### v0.9.0 — CivitAI Domain Support, Update Mode Isolation & Download Resilience
+## v0.9.0 - CivitAI Domain Support, Update Mode Isolation & Download Resilience
+
 - Added centralized domain helper (`get_civitai_domain()`) to replace all hardcoded `civitai.com` URLs across the extension.
 - Added `civitai_sfw_only` checkbox setting (default: off → `civitai.red`) to toggle between domains.
 - Fixed search-box direct-link parser to recognize both `civitai.com` and `civitai.red` URLs.
@@ -175,111 +176,132 @@ See also: [Roadmap](Roadmap)
 - Update list sorted by file modification time (most recent first).
 - Fix re-trigger loop on `queue_trigger` preventing duplicate download executions.
 
-### v0.8.3 — Safer Delete Flow for Installed/Outdated Models
+## v0.8.3 - Safer Delete Flow for Installed/Outdated Models
+
 - Browser version dropdown now defaults to an installed version whenever one exists, even when updates are available.
 - This preserves delete action availability for models that are installed but outdated.
 - Added a delete failsafe for card quick delete: if multiple installed versions exist, quick delete is canceled and the user is instructed to pick the exact installed version in the Browser panel before deleting.
 - Installed-model Browser loading now keeps unmatched files visible as local-only entries while still using API data for matched models.
 
-### v0.8.2 — Checkpoint SHA256 Cache Sync
+## v0.8.2 - Checkpoint SHA256 Cache Sync
+
 - Added automatic SHA256 cache sync for checkpoints right after successful download completion.
 - Added a manual `Sync checkpoint SHA256 cache` button in Update Models to reconcile local checkpoints against Forge cache.
 - Added local checkpoint hash registry (`lib/models/checkpoint_hashes.json`) to track synced entries and clean stale records for deleted files.
 
-### v0.8.1 — Trigger Word Bugfixes & Resilience
+## v0.8.1 - Trigger Word Bugfixes & Resilience
+
 - Fixed an issue where the local trigger word fallback process ignored API groups and flattened words into single lines.
 - Fixed an issue where "Update model info & tags" didn't safely persist incoming `trainedWords` groups natively to the local cache.
 - Added exponential backoff retry mechanism to API calls returning temporary 50x server errors, saving "Update models" loops from failing silently on affected files.
 - Moved trigger word row buttons (📋 / ➕) to the left side of the text in the preview panel.
 
-### v0.8.0 — Trigger Word Consolidation
+## v0.8.0 - Trigger Word Consolidation
+
 - Consolidated trigger words from `.safetensors` metadata, local `.json` `activation text`, and API `trainedWords`
 - Added case-insensitive deduplication while preserving original order
 - Model info now uses local consolidated trigger words first, with API fallback when local cache is unavailable
 
-### v0.7.4 — Wan I2V/T2V Differentiation
+## v0.7.4 - Wan I2V/T2V Differentiation
+
 - Wan card badges now distinguish `I2V`, `T2V`, and `TI2V` subtypes (API already returns specific `baseModel` values)
 - New setting `civitai_neo_wan_subfolder_by_type` (OFF by default): splits Wan downloads into `Wan/I2V/`, `Wan/T2V/`, `Wan/TI2V/` subfolders
 - Fixed multi-level subfolder "already organized" check (was using `os.path.basename`, broke for `Wan/I2V` paths)
 - Fixed Flux.2 Klein 4B/9B and Flux.2 D showing `F1` badge — now correctly shows `F2`
 
-### v0.7.3 — Per-group Trigger Word Rows
+## v0.7.3 - Per-group Trigger Word Rows
+
 - Each trigger word group gets its own row with individual copy and add-to-prompt buttons
 - LORA tag row (`<lora:filename:1>`) shown as first entry in purple/monospace
 - Clipboard copy with ✓ visual feedback (1.5s)
 - "Add all to prompt" button when multiple groups exist
 
-### v0.7.2 — Bug Fixes
+## v0.7.2 - Bug Fixes
+
 - Fixed wildcard base-model subfolder being applied in GUI even when `wildcard_organize_by_base` is OFF (`civitai_api.py` path calculation was missing the wildcard guard)
 - Fixed delete-by-SHA256 silently failing — `json_base` path not joined with `root`, making `os.path.exists` search in CWD instead of the model directory
 
-### v0.7.1 — Wildcard Download Improvements
+## v0.7.1 - Wildcard Download Improvements
+
 - Own subfolder per wildcard download (sd-dynamic-prompts compatible)
 - Flat zip extraction — no double-nesting when the zip has internal folders
 - Skip preview/gallery images for Wildcards
 - New settings: `wildcard_own_folder` (ON by default), `wildcard_organize_by_base` (OFF by default)
 
-### v0.6.3 — Download Reliability
+## v0.6.3 - Download Reliability
+
 - **File integrity check** — every download is verified against CivitAI's expected hash after completing; corrupted or incomplete files are detected and removed automatically
 - **Faster batch queueing** — adding many models to the queue is now instant; metadata is fetched only when each download actually starts, not at queue time
 - **Safer cancel** — cancelling a download or clearing the queue is now more reliable and won't cause hangs
 - **Aria2 auto-reconnect** — if the download engine crashes during a session, it automatically restarts and resumes the current download
 - **Skipped model feedback** — if a model can't be queued during batch selection, a visible error message appears in the Download Manager
 
-### v0.6.2 — Queue Persistence
+## v0.6.2 - Queue Persistence
+
 - **Download queue survives disconnects** — the queue is saved server-side; if your session ends (e.g. RunPod timeout), a restore banner appears next time you open the UI
 - **One-click restore** — re-queue all interrupted downloads with a single button click
 
-### v0.6.1 — Companion Files Banner
+## v0.6.1 - Companion Files Banner
+
 - **Companion files guidance** — a warning banner appears when downloading models that require additional files (e.g. Wan 2.2, FLUX, Qwen), with specific instructions per architecture
 - **Background download fix** — downloads no longer stall when the browser tab is in the background
 
-### v0.6.0 — Creator Management
+## v0.6.0 - Creator Management
+
 - **Favorite creators** — mark creators as favorites; their cards get a gold glow and ⭐ badge
 - **Ban creators** — hide cards from creators you don't want to see; one-click toggle
 - **Persistent lists** — favorites and bans are saved to disk and restored across sessions
 - **Mutually exclusive** — favoriting a creator removes them from the ban list and vice versa
 
-### v0.5.0 — Dashboard Export & Rankings
+## v0.5.0 - Dashboard Export & Rankings
+
 - **Export dashboard** — download your collection stats as CSV or JSON
 - **Top 10 largest files** — see which individual models take the most space
 - **Top 10 categories by file count**
 - **Orphan detection** — optional scan to find model files with missing or incomplete metadata
 
-### v0.4.5 — Removed Model Handling
+## v0.4.5 - Removed Model Handling
+
 - **Graceful 404 handling** — when a model has been deleted from CivitAI, the extension shows the locally cached info instead of an error, with a clear warning banner
 
-### v0.4.4 — Model Info Polish
+## v0.4.4 - Model Info Polish
+
 - **LoRA activation syntax** — "Add to prompt" now inserts the correct `<lora:filename:1>` syntax automatically
 - **SHA256 in model info** — hash shown in the version details; click to select for easy copy
 - **Live progress bars** — Validate and Fix operations now show real-time progress
 
-### v0.4.3 — Organization Validator
+## v0.4.3 - Organization Validator
+
 - **Validate organization** — read-only scan that shows which models are correctly placed, misplaced, or missing metadata
 - **Fix misplaced files** — move flagged models to the correct folders in one click; backup created automatically
 - **Instant undo** — revert the fix immediately without scrolling to the Undo section
 
-### v0.4.2
+## v0.4.2
+
 - "Add to prompt" button now works in the model info overlay (CivitAI icon in txt2img/img2img)
 - Various crash fixes
 
-### v0.4.1
+## v0.4.1
+
 - Shift+click on meta field buttons to append to prompt instead of replacing
 - Deleted models go to the OS recycle bin by default
 - Search settings now persist correctly across restarts
 
-### v0.4.0 — Update Intelligence
+## v0.4.0 - Update Intelligence
+
 - Dashboard banner showing outdated model counts after scanning
 - Batch update — select multiple outdated models and download all at once
 - Version comparison by model family (not just version name)
 - Retention policy on update: keep, move to trash, or replace
 
-### v0.3.x
+## v0.3.x
+
 - Card color legend bar above the browser grid
 - DNS retry on transient network failures
 - Dashboard UX improvements (hide empty categories, scan summary)
 
-### v0.1.0 — Neo Baseline
+## v0.1.0 - Neo Baseline
+
 - Full Forge Neo / Gradio 4 compatibility
 - Auto-organization system with backup and rollback
 - Extended architecture support
