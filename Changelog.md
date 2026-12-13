@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Roadmap](Roadmap) · [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.1 - reForge And Download Errors
+
+- **Runs on reForge (Gradio 6)** - the extension no longer stops the WebUI from starting there, the CivitAI Browser Neo tab shows up and searches load their cards; Forge Neo is unchanged
+- **The real reason a download is refused** - when a creator disabled downloads on a file, CivitAI's own message is shown instead of a false "missing API key"
+
 ## v1.2.0 - Organization Reads the File
 
 - **Validate Organization checks the file itself** — it used to trust CivitAI's base-model label alone, so it proposed moving Anima LoRAs listed as Krea 2 or Illustrious, renaming your `Fibo2/` and `Flux3/` folders to `Fibo/` and `Flux.3/`, and sending a FIBO 2 file listed as "Other" to `Other/`. It now reads the safetensors header: when the file and the label disagree, the file wins, files without metadata are organized by their header, an existing folder of the same family is reused instead of a new one, and "Other" never pulls a file out of its family folder. Text encoders are left out of base-model organization.
