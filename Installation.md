@@ -13,7 +13,7 @@
 - Python 3.10+
 
 > [!Warning]
-> **Not running Forge Neo?** Use the [anxety-solo fork](https://github.com/anxety-solo/sd-civitai-browser-plus) instead. This extension targets Gradio 4 exclusively and will not work correctly on Automatic1111 or Forge Classic.
+> **Running Forge Classic or Automatic1111?** Use [sd-civitai-browser-ex](https://github.com/eduardoabreu81/sd-civitai-browser-ex) instead. This extension runs on [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) (Gradio 4) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 6), and will not work correctly on Automatic1111 or Forge Classic.
 
 ## First run
 

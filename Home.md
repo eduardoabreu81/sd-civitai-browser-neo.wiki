@@ -5,7 +5,7 @@ Browse, download, and manage your model library directly inside [Forge Neo](http
 This wiki holds the **detailed** documentation — the README stays a quick tour and setup guide; this is where "how it actually works" lives.
 
 > [!Important]
-> This extension requires **Forge Neo** (Gradio 4). For Forge Classic or Automatic1111, use the [anxety-solo fork](https://github.com/anxety-solo/sd-civitai-browser-plus) instead.
+> This extension runs on **[Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)** (Gradio 4) and **[reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)** (Gradio 6). For Forge Classic or Automatic1111, use [sd-civitai-browser-ex](https://github.com/eduardoabreu81/sd-civitai-browser-ex) instead.
 
 ## Start here
 
