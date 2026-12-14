@@ -27,7 +27,7 @@ The extension detects the provider, fetches the model, renders a single card, an
 ## Source-specific behavior
 
 - **Deleted from CivitAI** only applies to CivArchive. It means CivArchive marks the model as removed from CivitAI; it does not mean "exclusive to another platform".
-- **Not found on CivitAI** is planned separately and requires a cross-source SHA256 double-check — it must not be conflated with deleted records.
+- **Deleted from CivitAI** is not the same as "not found on CivitAI": a file missing from CivitAI is not listed by this filter.
 - Non-CivitAI cards and detail panels show the origin source, source URL, mirror/status notes, and download provenance.
 - External-source file and image metadata is normalized to the same shape CivitAI uses, so size, format, and preview handling stay compatible.
 - Future adapters should prefer official/public APIs over page scraping.

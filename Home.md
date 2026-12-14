@@ -10,7 +10,7 @@ This wiki holds the **detailed** documentation — the README stays a quick tour
 ## Start here
 
 - [Installation](Installation) — install, requirements, and first run
-- [Changelog](Changelog) · [Roadmap](Roadmap) — what shipped, what's next
+- [Changelog](Changelog) — what shipped
 - [Settings Reference](Settings-Reference) — all 50 options, with keys and defaults
 
 ## Features

@@ -2,7 +2,6 @@
 
 **Release**
 - [Changelog](Changelog)
-- [Roadmap](Roadmap)
 
 **Features**
 - [Browser Sources](Feature-Browser-Sources)

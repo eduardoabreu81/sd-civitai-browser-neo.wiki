@@ -2,7 +2,7 @@
 
 Full release history. The README carries only the current release; everything older lives here.
 
-See also: [Roadmap](Roadmap) · [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
+See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
 ## v1.2.2 - Settings Checkboxes On reForge
 
