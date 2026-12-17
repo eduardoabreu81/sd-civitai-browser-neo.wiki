@@ -4,6 +4,10 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.3 - No Stray Text Boxes On Gradio 6
+
+- **No more empty text boxes under the tab** - on reForge, four boxes labelled "Textbox" that should be hidden showed up at the bottom of the CivitAI Browser Neo tab
+
 ## v1.2.2 - Settings Checkboxes On reForge
 
 - **Settings look right on reForge (Gradio 6)** - with the extension installed, every checkbox in Settings had its label squeezed into a narrow column, including other extensions' options; the labels are full width again and the cards' checkboxes are unchanged
