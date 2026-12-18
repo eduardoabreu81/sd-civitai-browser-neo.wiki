@@ -4,6 +4,10 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.5 - More Files of an Installed Version
+
+- **Download another file of a version you already have** - when a version ships several files (two training epochs, for example) and one of them is installed, the Local Models tab now lets you download the others. The download button follows the file picked in the File dropdown, the panel opens on the file you have, and the new file is saved next to it instead of replacing it, even with Replace installed on.
+
 ## v1.2.4 - Same-Format Files Told Apart
 
 - **Files of one version are told apart** - when a version ships several files with the same format, precision and size (two training epochs, for example), the File dropdown now leads with each file name, like `model-10.safetensors (SafeTensor bf16, 138.43 MB)`. Picking another file now updates the file name, download link and hash; before, every file had the same label and the second one could not be chosen.
