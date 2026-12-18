@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.4 - Same-Format Files Told Apart
+
+- **Files of one version are told apart** - when a version ships several files with the same format, precision and size (two training epochs, for example), the File dropdown now leads with each file name, like `model-10.safetensors (SafeTensor bf16, 138.43 MB)`. Picking another file now updates the file name, download link and hash; before, every file had the same label and the second one could not be chosen.
+- **The right version in the tab** - the version shown in the CivitAI Browser Neo tab said v1.2.2 on v1.2.3.
+
 ## v1.2.3 - No Stray Text Boxes On Gradio 6
 
 - **No more empty text boxes under the tab** - on reForge, four boxes labelled "Textbox" that should be hidden showed up at the bottom of the CivitAI Browser Neo tab
