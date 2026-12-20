@@ -4,6 +4,12 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.7 - Clickable Image Details Fixed
+
+- **Clicking a sample image's details works again** - clicking the Negative Prompt, CFG Scale or Clip Skip line of a sample image now sends it to txt2img as that field. Before, the value was pasted on its own, without its name, and did nothing useful.
+- **Steps, CFG and the other settings are applied** - clicking a setting line (Steps, CFG Scale, Sampler, Seed...) now changes that setting in txt2img instead of adding its text to the negative prompt.
+- **Gradio 6 WebUIs** - on WebUIs with Gradio 6, clicking a detail line and the ➕ button next to the trigger words did nothing. Both work now and take you to txt2img.
+
 ## v1.2.6 - Prompts From ComfyUI Images
 
 - **Prompts for ComfyUI sample images** - some sample images made in ComfyUI reach CivitAI without a prompt in their details (only the negative, or nothing), so the card showed no prompt and no "Send to txt2img" button. The browser now reads the prompt back from the ComfyUI workflow saved with the image, so those cards show it and can send it to txt2img.
