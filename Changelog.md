@@ -4,6 +4,11 @@ Full release history. The README carries only the current release; everything ol
 
 See also: [Releases](https://github.com/eduardoabreu81/sd-civitai-browser-neo/releases)
 
+## v1.2.6 - Prompts From ComfyUI Images
+
+- **Prompts for ComfyUI sample images** - some sample images made in ComfyUI reach CivitAI without a prompt in their details (only the negative, or nothing), so the card showed no prompt and no "Send to txt2img" button. The browser now reads the prompt back from the ComfyUI workflow saved with the image, so those cards show it and can send it to txt2img.
+- **Only what the image really used** - a prompt that came from a prompt file, a random wildcard or another source outside the workflow is left blank instead of guessed, and an empty negative (CFG 1 workflows) stays empty. Prompts the image already had on CivitAI are never replaced.
+
 ## v1.2.5 - More Files of an Installed Version
 
 - **Download another file of a version you already have** - when a version ships several files (two training epochs, for example) and one of them is installed, the Local Models tab now lets you download the others. The download button follows the file picked in the File dropdown, the panel opens on the file you have, and the new file is saved next to it instead of replacing it, even with Replace installed on.
